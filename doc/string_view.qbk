@@ -114,36 +114,36 @@ __string_view__ does not define a move constructor nor a move-assignment operato
 Basic container-like functions:
 
 ```
-constexpr size_type size()     const ;
-constexpr size_type length()   const ;
-constexpr size_type max_size() const ;
-constexpr bool empty()         const ;
+constexpr size_type size()     const noexcept;
+constexpr size_type length()   const noexcept;
+constexpr size_type max_size() const noexcept;
+constexpr bool empty()         const noexcept;
 
 // All iterators are const_iterators
-constexpr const_iterator  begin() const ;
-constexpr const_iterator cbegin() const ;
-constexpr const_iterator    end() const ;
-constexpr const_iterator   cend() const ;
-const_reverse_iterator         rbegin() const ;
-const_reverse_iterator        crbegin() const ;
-const_reverse_iterator           rend() const ;
-const_reverse_iterator          crend() const ;
+constexpr const_iterator  begin() const noexcept;
+constexpr const_iterator cbegin() const noexcept;
+constexpr const_iterator    end() const noexcept;
+constexpr const_iterator   cend() const noexcept;
+const_reverse_iterator   rbegin() const noexcept;
+const_reverse_iterator  crbegin() const noexcept;
+const_reverse_iterator     rend() const noexcept;
+const_reverse_iterator    crend() const noexcept;
 ```
 
 Access to the individual elements (all of which are const):
 
 ```
-constexpr const charT& operator[](size_type pos) const ;
-const charT& at(size_t pos) const ;
-constexpr const charT& front() const ;
-constexpr const charT& back()  const ;
-constexpr const charT* data()  const ;
+constexpr const charT& operator[](size_type pos) const noexcept;
+const charT& at(size_t pos) const;
+constexpr const charT& front() const;
+constexpr const charT& back()  const;
+constexpr const charT* data()  const noexcept;
 ```
 
 Modifying the __string_view__ (but not the underlying data):
 
 ```
-void clear();
+void clear() noexcept;
 void remove_prefix(size_type n);
 void remove_suffix(size_type n);
 ```
@@ -151,32 +151,39 @@ void remove_suffix(size_type n);
 Searching:
 
 ```
-size_type find(basic_string_view s) const ;
-size_type find(charT c) const ;
-size_type rfind(basic_string_view s) const ;
-size_type rfind(charT c) const ;
-size_type find_first_of(charT c) const ;
-size_type find_last_of (charT c) const ;
+size_type find(basic_string_view s) const noexcept;
+size_type find(charT c) const noexcept;
+size_type rfind(basic_string_view s) const noexcept;
+size_type rfind(charT c) const noexcept;
+size_type find_first_of(charT c) const noexcept;
+size_type find_last_of (charT c) const noexcept;
 
-size_type find_first_of(basic_string_view s) const ;
-size_type find_last_of(basic_string_view s) const ;
-size_type find_first_not_of(basic_string_view s) const ;
-size_type find_first_not_of(charT c) const ;
-size_type find_last_not_of(basic_string_view s) const ;
-size_type find_last_not_of(charT c) const ;
+size_type find_first_of(basic_string_view s) const noexcept;
+size_type find_last_of(basic_string_view s) const noexcept;
+size_type find_first_not_of(basic_string_view s) const noexcept;
+size_type find_first_not_of(charT c) const noexcept;
+size_type find_last_not_of(basic_string_view s) const noexcept;
+size_type find_last_not_of(charT c) const noexcept;
 ```
 
 String-like operations:
 
 ```
-constexpr basic_string_view substr(size_type pos, size_type n=npos) const ; // Creates a new string_view
-bool starts_with(charT c) const ;
-bool starts_with(basic_string_view x) const ;
-bool ends_with(charT c) const ;
-bool ends_with(basic_string_view x) const ;
+constexpr basic_string_view substr(size_type pos, size_type n=npos) const; // Creates a new string_view
+size_type copy(charT* s, size_type n, size_type pos=0) const;
+bool starts_with(charT c) const noexcept;
+bool starts_with(basic_string_view x) const noexcept;
+bool ends_with(charT c) const noexcept;
+bool ends_with(basic_string_view x) const noexcept;
 bool contains(basic_string_view s) const noexcept;
 bool contains(charT c) const noexcept;
 bool contains(const charT* s) const noexcept;
+constexpr int compare(basic_string_view x) const noexcept;
+constexpr int compare(size_type pos1, size_type n1, basic_string_view x) const;
+constexpr int compare(size_type pos1, size_type n1, basic_string_view x, size_type pos2, size_type n2) const;
+constexpr int compare(const charT* x) const;
+constexpr int compare(size_type pos1, size_type n1, const charT* x) const;
+constexpr int compare(size_type pos1, size_type n1, const charT* x, size_type n2) const;
 ```
 
 `contains` returns true if the view contains the given substring or character.
