@@ -233,19 +233,19 @@ namespace boost {
             }
 
         //  Searches
-        BOOST_CONSTEXPR bool starts_with(charT c) const BOOST_NOEXCEPT {              // Boost extension
+        BOOST_CONSTEXPR bool starts_with(charT c) const BOOST_NOEXCEPT {
             return !empty() && traits::eq(c, front());
             }
 
-        BOOST_CONSTEXPR bool starts_with(basic_string_view x) const BOOST_NOEXCEPT {  // Boost extension
+        BOOST_CONSTEXPR bool starts_with(basic_string_view x) const BOOST_NOEXCEPT {
             return len_ >= x.len_ && traits::compare(ptr_, x.ptr_, x.len_) == 0;
             }
 
-        BOOST_CONSTEXPR bool ends_with(charT c) const BOOST_NOEXCEPT {                // Boost extension
+        BOOST_CONSTEXPR bool ends_with(charT c) const BOOST_NOEXCEPT {
             return !empty() && traits::eq(c, back());
             }
 
-        BOOST_CONSTEXPR bool ends_with(basic_string_view x) const BOOST_NOEXCEPT {    // Boost extension
+        BOOST_CONSTEXPR bool ends_with(basic_string_view x) const BOOST_NOEXCEPT {
             return len_ >= x.len_ &&
                traits::compare(ptr_ + len_ - x.len_, x.ptr_, x.len_) == 0;
             }

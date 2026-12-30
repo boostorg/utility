@@ -174,7 +174,15 @@ bool starts_with(charT c) const ;
 bool starts_with(basic_string_view x) const ;
 bool ends_with(charT c) const ;
 bool ends_with(basic_string_view x) const ;
+bool contains(basic_string_view s) const noexcept;
+bool contains(charT c) const noexcept;
+bool contains(const charT* s) const noexcept;
 ```
+
+`contains` returns true if the view contains the given substring or character.
+The pointer overload takes a null-terminated string. Each overload is
+equivalent to `find(argument) != npos` and can be used in constant expressions
+in C++14 and later when the corresponding `find` call can.
 [endsect]
 
 
